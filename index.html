@@ -100,7 +100,7 @@ a.cta.checkout-link[href]:not([aria-disabled="true"])::after {content:""; positi
 <div class="offer-head"><strong>Pague apenas <em>R$ 14,90</em> enquanto ainda há vagas no primeiro lote!</strong><p>VAGAS LIMITADAS!</p></div>
 <div class="offers" id="ofertas">
 <div class="offer active" id="offer-first"><div class="status">1º LOTE • DISPONÍVEL</div><h3>Preço especial</h3><div class="amount">R$ 14,90</div><div class="hint">Pagamento único • Pix ou cartão</div><a class="cta checkout-link" data-value="14.90" href="https://pay.kiwify.com.br/cqjHk1G">QUERO ENTRAR NO DESAFIO</a></div>
-<div class="offer active" id="offer-regular"><div class="status">PREÇO NORMAL • DISPONÍVEL</div><h3>Preço normal</h3><div class="amount">R$ 47,00</div><div class="hint">Pagamento único • Pix ou cartão</div><a class="cta checkout-link" data-value="47.00" href="https://pay.kiwify.com.br/DM8s5SN">QUERO ENTRAR NO DESAFIO</a></div>
+<div aria-disabled="true" class="offer locked" id="offer-regular"><div class="status">PREÇO NORMAL • BLOQUEADO</div><h3>Após o 1º lote</h3><div class="amount">R$ 47,00</div><div class="hint">Disponível quando o primeiro lote encerrar</div><a aria-disabled="true" class="cta" tabindex="-1">INDISPONÍVEL</a></div>
 </div>
 <p class="offer-note">Se a oferta de R$ 14,90 estiver indisponível, o primeiro lote foi encerrado.</p>
 <p class="pay">Pagamento seguro pela Kiwify • Acesso ao grupo após a compra</p>
@@ -135,7 +135,7 @@ a.cta.checkout-link[href]:not([aria-disabled="true"])::after {content:""; positi
 <li>Bônus de graça: criar produto, vídeos com IA e narração no CapCut</li>
 <li>No fim: oferta pronta, conteúdo de venda pronto e grupo automatizado</li>
 </ul>
-<div class="final-checkouts"><a class="cta checkout-link" data-value="14.90" href="https://pay.kiwify.com.br/cqjHk1G">QUERO ENTRAR — R$ 14,90</a><a class="cta checkout-link" data-value="47.00" href="https://pay.kiwify.com.br/DM8s5SN">QUERO ENTRAR — R$ 47,00</a></div>
+<div class="final-checkouts"><a class="cta checkout-link" data-value="14.90" href="https://pay.kiwify.com.br/cqjHk1G">QUERO ENTRAR — R$ 14,90</a><a class="cta checkout-link" data-value="47.00" aria-disabled="true" tabindex="-1" style="background:#252525!important;color:#999!important;box-shadow:none;cursor:not-allowed">R$ 47,00 — INDISPONÍVEL</a></div>
 <div class="note">Não é promessa de venda em 7 dias — é 7 dias fazendo o que precisa ser feito, com alguém do seu lado. Pague e receba seu acesso ao grupo na Kiwify. É só pedir pra entrar que eu aprovo.</div>
 <div class="footer">Tone Gaspar — Destrave e Venda<br/>Desafio de 14 a 20 de dezembro de 2026</div>
 </div>
