@@ -151,7 +151,7 @@ const PRIMEIRO_LOTE_ATIVO = true;
  }
  document.querySelectorAll('a.checkout-link').forEach(a=>a.addEventListener('click',function(e){
   if(!this.href || this.getAttribute('aria-disabled')==='true'){e.preventDefault();return;}
-  if(typeof fbq==='function'){fbq('track','InitiateCheckout',{content_name:'Destrave e Venda - Desafio 7 dias',currency:'BRL',value:Number(this.dataset.value)});fbq('trackCustom','LeadDesafioNatal',{content_name:'Destrave e Venda - Desafio 7 dias',currency:'BRL',value:Number(this.dataset.value)});}
+  if(typeof fbq==='function'){fbq('track','InitiateCheckout',{content_name:'Destrave e Venda - Desafio 7 dias',currency:'BRL',value:Number(this.dataset.value)});fbq('trackCustom','LeadDesafioNatal',{content_name:'Destrave e Venda - Desafio 7 dias',currency:'BRL',value:Number(this.dataset.value)});fbq('track','Lead',{content_name:'Destrave e Venda - Desafio 7 dias'});}
  }));
 })();
 </script>
