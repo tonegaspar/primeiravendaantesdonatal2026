@@ -181,11 +181,22 @@
   .edit-link{display:block;text-align:center;margin-top:14px;color:var(--red);font-weight:800;font-size:.92rem;
     background:none;border:0;cursor:pointer;width:100%;padding:10px;min-height:40px;font-family:"Nunito",sans-serif}
 
-  .price-box{text-align:center;margin:4px 0 16px}
-  .price-box .from{color:var(--ink-soft);font-weight:700;font-size:.95rem}
-  .price-box .value{font-family:"Fredoka","Nunito",sans-serif;font-weight:800;font-size:2.9rem;line-height:1.05;color:#173d2c}
-  .price-box .value small{font-size:1.3rem;color:var(--red)}
-  .price-box .pay{color:var(--ink-soft);font-weight:700;font-size:.95rem}
+  .price-box{position:relative;text-align:center;margin:6px 0 18px;padding:22px 18px 20px;border-radius:24px;
+    background:linear-gradient(150deg,#1d5c3f 0%,#123c28 70%);border:2px solid var(--gold);
+    box-shadow:0 14px 32px rgba(18,60,40,.35),inset 0 1px 0 rgba(255,243,214,.35);overflow:hidden}
+  .price-box::after{content:"";position:absolute;top:0;bottom:0;left:-70%;width:45%;pointer-events:none;
+    background:linear-gradient(105deg,transparent,rgba(255,220,140,.45),transparent);transform:skewX(-18deg)}
+  .screen.active .price-box{animation:priceIn .65s cubic-bezier(.22,.9,.32,1) .15s both}
+  .screen.active .price-box::after{animation:priceShine 1.1s ease-out .55s both}
+  @keyframes priceIn{0%{opacity:0;transform:scale(.88) translateY(10px)}60%{opacity:1;transform:scale(1.03)}100%{opacity:1;transform:scale(1)}}
+  @keyframes priceShine{from{left:-70%}to{left:130%}}
+  .price-box .badge{display:inline-block;background:var(--gold);color:#5c3d05;font-family:"Fredoka","Nunito",sans-serif;
+    font-weight:700;font-size:.82rem;letter-spacing:.06em;text-transform:uppercase;padding:5px 14px;border-radius:99px;margin-bottom:10px}
+  .price-box .from{color:rgba(255,243,214,.9);font-weight:700;font-size:.98rem}
+  .price-box .value{font-family:"Fredoka","Nunito",sans-serif;font-weight:700;font-size:3.9rem;line-height:1.05;color:#fff;
+    text-shadow:0 3px 14px rgba(0,0,0,.35)}
+  .price-box .value small{font-size:1.6rem;color:var(--gold-soft);vertical-align:.55em}
+  .price-box .pay{color:rgba(255,243,214,.85);font-weight:700;font-size:.95rem;margin-top:4px}
   .bumps{text-align:center;color:var(--ink-soft);font-size:.9rem;font-weight:600;line-height:1.5;margin:14px 10px 0}
   .bumps b{color:#173d2c}
 
@@ -251,7 +262,7 @@
       </div>
 
       <h1>O Papai Noel tem uma <span class="hl">mensagem especial</span> pro seu filho 🎅</h1>
-      <p class="sub">Um vídeo mágico em que o Papai Noel <b>fala o nome da criança</b>, conta o que ela fez de bom neste ano e fala do presente que ela tanto quer. É só seguir o caminho:</p>
+      <p class="sub">Um vídeo mágico em que o Papai Noel <b>fala o nome do seu filho — e só dele</b> —, conta o que ele fez de bom neste ano e fala do presente que ele tanto quer. Imagina o olhinho dele brilhando… É só seguir o caminho:</p>
 
       <div class="steps">
         <div class="step">
@@ -301,11 +312,11 @@
         </div>
       </div>
       <div class="q-emoji" aria-hidden="true">🧒</div>
-      <h2>Qual é o nome da criança?</h2>
-      <p class="q-hint">É esse nome que o Papai Noel vai falar no vídeo, com todo o carinho.</p>
+      <h2>Qual é o nome do seu filho ou da sua filha?</h2>
+      <p class="q-hint">É esse nome que o Papai Noel vai falar no vídeo, olhando pra ele com todo o carinho — como se conhecesse seu filho a vida inteira.</p>
       <input class="field" id="in-nome" type="text" placeholder="Ex.: Maria Clara" autocomplete="off"
-             autocapitalize="words" maxlength="40" enterkeyhint="next" aria-label="Nome da criança" />
-      <p class="error" id="err-nome">Conta pra gente o nome da criança pra continuar 💛</p>
+             autocapitalize="words" maxlength="40" enterkeyhint="next" aria-label="Nome do seu filho ou da sua filha" />
+      <p class="error" id="err-nome">Conta pra gente o nome dele ou dela pra continuar 💛</p>
       <div class="nav"><button class="btn" type="button" data-next="q1">Continuar <span class="arrow" aria-hidden="true">→</span></button></div>
     </section>
 
@@ -321,7 +332,7 @@
       <div class="q-emoji" aria-hidden="true">🎂</div>
       <h2>Quantos anos <span data-nome>seu filho</span> tem?</h2>
       <p class="q-hint">Toque na idade certinha.</p>
-      <div class="chips ages" id="chips-idade" role="group" aria-label="Idade da criança"></div>
+      <div class="chips ages" id="chips-idade" role="group" aria-label="Idade do seu filho ou da sua filha"></div>
       <p class="error" id="err-idade">Escolhe a idade pra gente continuar 💛</p>
       <div class="nav"><button class="btn" type="button" data-next="q2">Continuar <span class="arrow" aria-hidden="true">→</span></button></div>
     </section>
@@ -338,10 +349,10 @@
       <div class="q-emoji" aria-hidden="true">⭐</div>
       <h2>O que <span data-nome>seu filho</span> fez de bom neste ano?</h2>
       <p class="q-hint">O Papai Noel viu tudo da janelinha do Polo Norte… e vai contar no vídeo! Toque em uma ideia ou escreva do seu jeito.</p>
-      <div class="chips" id="chips-feito" role="group" aria-label="Coisa boa que a criança fez"></div>
+      <div class="chips" id="chips-feito" role="group" aria-label="Coisa boa que seu filho fez"></div>
       <p class="or">— ou escreva com suas palavras —</p>
       <textarea class="field" id="in-feito" rows="2" maxlength="120"
-        placeholder="Ex.: aprendeu a andar de bicicleta sem rodinhas" aria-label="O que a criança fez de bom neste ano"></textarea>
+        placeholder="Ex.: aprendeu a andar de bicicleta sem rodinhas" aria-label="O que seu filho fez de bom neste ano"></textarea>
       <p class="error" id="err-feito">Escolhe uma ideia ou escreve uma coisinha boa 💛</p>
       <div class="nav"><button class="btn" type="button" data-next="q3">Continuar <span class="arrow" aria-hidden="true">→</span></button></div>
     </section>
@@ -357,11 +368,11 @@
       </div>
       <div class="q-emoji" aria-hidden="true">🎁</div>
       <h2>E o que <span data-nome>seu filho</span> quer ganhar de Natal?</h2>
-      <p class="q-hint">Aquele presente que ela pede o ano inteiro… o Papai Noel já está preparando no trenó! 🛷</p>
-      <div class="chips" id="chips-presente" role="group" aria-label="Presente que a criança quer"></div>
+      <p class="q-hint">Aquele presente que ele pede o ano inteiro, com aquele olhinho brilhando… o Papai Noel já está preparando no trenó! 🛷</p>
+      <div class="chips" id="chips-presente" role="group" aria-label="Presente que seu filho quer"></div>
       <p class="or">— ou escreva com suas palavras —</p>
       <textarea class="field" id="in-presente" rows="2" maxlength="120"
-        placeholder="Ex.: uma boneca que fala e canta" aria-label="Presente que a criança quer ganhar"></textarea>
+        placeholder="Ex.: uma boneca que fala e canta" aria-label="Presente que seu filho quer ganhar"></textarea>
       <p class="error" id="err-presente">Conta pra gente o presente dos sonhos 💛</p>
       <div class="nav"><button class="btn" type="button" data-next="q4">Ver o resuminho ✨</button></div>
     </section>
@@ -376,7 +387,7 @@
         <h3>💌 Cartinha pro Papai Noel</h3>
         <dl>
           <div class="row"><div class="ic" aria-hidden="true">🧒</div>
-            <div><dt>Nome da criança</dt><dd id="sum-nome">—</dd></div></div>
+            <div><dt>Seu filho / sua filha</dt><dd id="sum-nome">—</dd></div></div>
           <div class="row"><div class="ic" aria-hidden="true">🎂</div>
             <div><dt>Idade</dt><dd id="sum-idade">—</dd></div></div>
           <div class="row"><div class="ic" aria-hidden="true">⭐</div>
@@ -388,9 +399,10 @@
       </div>
 
       <div class="price-box">
-        <div class="from">Vídeo do Papai Noel personalizado</div>
-        <div class="value"><small>R$</small> 29,90</div>
-        <div class="pay">pagamento único · Pix ou cartão de crédito</div>
+        <span class="badge">✨ Pagamento único</span>
+        <div class="from">Vídeo do Papai Noel falando o nome do seu filho</div>
+        <div class="value"><small>R$</small> 24,90</div>
+        <div class="pay">Pix ou cartão de crédito · sem mensalidade</div>
       </div>
 
       <a class="btn green" id="btn-pay" href="https://pay.kiwify.com.br/ESP8fL2" rel="noopener">
@@ -404,8 +416,9 @@
       </div>
 
       <p class="bumps">Na tela de pagamento você ainda pode adicionar, se quiser, o
-        <b>Certificado do Papai Noel</b> pra imprimir e entregar (+R$ 9,90) e a
-        <b>cartinha personalizada</b> (+R$ 14,90). 🎄</p>
+        <b>Certificado do Papai Noel</b> pra imprimir e entregar (+R$ 9,90), a
+        <b>cartinha personalizada</b> (+R$ 14,90) e a
+        <b>foto do seu filho com o Papai Noel</b> (+R$ 9,90). 🎄</p>
     </section>
 
   </div>
