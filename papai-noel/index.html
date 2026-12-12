@@ -594,6 +594,7 @@ fbq('track','PageView');
       + "&feito=" + encodeURIComponent(state.feito)
       + "&presente=" + encodeURIComponent(state.presente);
     $("#btn-pay").href = CHECKOUT + qs;
+    try{ localStorage.setItem("papaiNoelQuiz", JSON.stringify(state)); }catch(e){}
   }
 
   $("#btn-start").addEventListener("click", function(){ goTo("q1"); });

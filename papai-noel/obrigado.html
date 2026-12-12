@@ -50,5 +50,23 @@ fbq('track','PageView');
     snow.appendChild(s);
   }
 </script>
+<script>
+(function(){
+  try{
+    var raw = localStorage.getItem("papaiNoelQuiz");
+    if(!raw) return;
+    var a = JSON.parse(raw);
+    var idade = a.idade === "1" ? "1 aninho" : a.idade === "11 ou mais" ? "11 anos ou mais" : a.idade + " anos";
+    var msg = "Olá! Acabei de pagar o vídeo do Papai Noel personalizado 🎅\n\n"
+      + "Nome: " + a.nome + "\n"
+      + "Idade: " + idade + "\n"
+      + "Coisa boa do ano: " + a.feito + "\n"
+      + "Presente desejado: " + a.presente + "\n\n"
+      + "Quero receber o meu vídeo!";
+    var btn = document.querySelector('a[href*="wa.me"]');
+    if(btn) btn.href = "https://wa.me/5547988538483?text=" + encodeURIComponent(msg);
+  }catch(e){}
+})();
+</script>
 </body>
 </html>
