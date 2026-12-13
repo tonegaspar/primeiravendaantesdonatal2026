@@ -141,5 +141,44 @@ const PRIMEIRO_LOTE_ATIVO = false;
 </script>
 <script>
 (()=>{const rail=document.querySelector('.carrossel');if(!rail)return;const track=rail.firstElementChild,group=track.firstElementChild,box=document.querySelector('#lightbox'),big=document.querySelector('#lightbox-img');while(track.children.length>1)track.lastElementChild.remove();function fillRail(){const w=group.getBoundingClientRect().width;if(!w)return;const count=Math.max(3,Math.ceil(rail.clientWidth/w)+3);while(track.children.length<count){const clone=group.cloneNode(true);clone.setAttribute('aria-hidden','true');track.append(clone)}}fillRail();window.addEventListener('resize',fillRail);window.addEventListener('load',fillRail);let visible=true; if("IntersectionObserver" in window){new IntersectionObserver(entries=>{visible=entries[0].isIntersecting},{rootMargin:"100px"}).observe(rail)} let pos=0,down=false,start=0,origin=0,moved=false,last=0,pause=0,hover=false,opened=false;const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;function normalize(){const w=group.getBoundingClientRect().width;if(w){fillRail();pos=((pos%w)+w)%w;rail.scrollLeft=pos+w}}function frame(t){const dt=Math.min(t-last,40);last=t;if(visible&&!document.hidden&&!down&&!hover&&!opened&&!reduced&&t>pause){pos+=dt*.035;normalize()}requestAnimationFrame(frame)}requestAnimationFrame(frame);rail.addEventListener('pointerdown',e=>{if(e.button!==0)return;down=true;start=e.clientX;origin=pos;moved=false});rail.addEventListener('pointermove',e=>{if(!down)return;const dx=e.clientX-start;if(Math.abs(dx)>6)moved=true;if(moved){pos=origin-dx;normalize()}});function end(){if(down){down=false;pause=performance.now()+1800}}window.addEventListener('pointerup',end);window.addEventListener('pointercancel',end);rail.addEventListener('mouseenter',()=>hover=true);rail.addEventListener('mouseleave',()=>hover=false);rail.addEventListener('dragstart',e=>e.preventDefault());function open(img){big.src=FOTOS_FULL[img.dataset.foto] || img.src;big.alt=img.alt;box.classList.add('aberto');opened=true;document.body.style.overflow='hidden';box.querySelector('button').focus()}function close(){box.classList.remove('aberto');opened=false;document.body.style.overflow='';pause=performance.now()+1000}rail.addEventListener('click',e=>{if(!moved&&e.target.matches('img'))open(e.target)});group.querySelectorAll('img').forEach(img=>{img.tabIndex=0;img.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open(img)}})});box.addEventListener('click',e=>{if(e.target!==big)close()});document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});rail.addEventListener('wheel',e=>{if(Math.abs(e.deltaX)>Math.abs(e.deltaY)){e.preventDefault();pos+=e.deltaX;normalize();pause=performance.now()+1800}},{passive:false});})();
-</script></body>
+</script>
+<style id="popup-oferta37">.popup37{position:fixed;inset:0;background:#000a;z-index:9999;display:none;align-items:center;justify-content:center;padding:20px}.popup37.aberto{display:flex}.popup37-card{position:relative;max-width:430px;width:100%;background:linear-gradient(145deg,#2b1f10,#14110d);border:2px solid #e9bd72;border-radius:20px;padding:34px 26px 28px;text-align:center;box-shadow:0 0 50px #e9bd7255,0 24px 60px #000c}.popup37-fechar{position:absolute;top:10px;right:14px;background:none;border:0;color:#e9bd72;font-size:28px;line-height:1;cursor:pointer;padding:6px}.popup37-card h3{margin:0 0 12px;font-size:25px;line-height:1.2;color:#fff}.popup37-card p{margin:0 0 20px;color:#f1e6d7;font-size:16px;line-height:1.55}.popup37-card .preco{font-size:52px;font-weight:900;color:#e9bd72;line-height:1;margin:0 0 20px}.popup37-card .cta{display:block}</style>
+<div class="popup37" id="popup37" role="dialog" aria-modal="true" aria-label="Oferta especial">
+ <div class="popup37-card">
+  <button class="popup37-fechar" id="popup37-fechar" type="button" aria-label="Fechar">×</button>
+  <h3>Eu não quero ver você desistir por esse preço.</h3>
+  <p>Vou te dar um presente especial agora, que você não pode recusar: você pode entrar no desafio agora, clicando exclusivamente neste link, por apenas:</p>
+  <div class="preco">R$ 37</div>
+  <a class="cta checkout-link" data-value="37.00" href="https://pay.kiwify.com.br/Bj8zxL4">QUERO ENTRAR POR R$ 37</a>
+ </div>
+</div>
+<script>
+(function(){
+ // Depoimentos: abrir o print dentro do site (lightbox), sem sair da pagina
+ var box=document.getElementById('lightbox'),big=document.getElementById('lightbox-img');
+ if(box&&big){
+  document.querySelectorAll('.proof-static a').forEach(function(a){
+   a.removeAttribute('target');
+   a.addEventListener('click',function(e){e.preventDefault();var img=a.querySelector('img');big.src=img?img.src:a.href;box.classList.add('aberto');box.style.display='flex';});
+  });
+  box.addEventListener('click',function(){box.classList.remove('aberto');box.style.display='';});
+ }
+ // Pop-up oferta R$ 37 ao passar do segundo depoimento
+ var popup=document.getElementById('popup37'),fechar=document.getElementById('popup37-fechar');
+ var segundo=document.querySelectorAll('.proof-static article')[1];
+ var mostrou=false;
+ function abrir(){if(mostrou)return;mostrou=true;popup.classList.add('aberto');}
+ fechar.addEventListener('click',function(){popup.classList.remove('aberto');});
+ popup.addEventListener('click',function(e){if(e.target===popup)popup.classList.remove('aberto');});
+ if(segundo&&'IntersectionObserver' in window){
+  var obs=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){obs.disconnect();setTimeout(abrir,600);}});},{threshold:0.6});
+  obs.observe(segundo);
+ }
+ // Pixel no clique da oferta 37
+ popup.querySelector('a.checkout-link').addEventListener('click',function(e){
+  if(typeof fbq==='function'){e.preventDefault();var d=this.href;fbq('track','Lead',{content_name:'Destrave e Venda - Desafio 7 dias'});fbq('track','InitiateCheckout',{content_name:'Destrave e Venda - Desafio 7 dias',currency:'BRL',value:37});setTimeout(function(){window.location.href=d;},350);}
+ });
+})();
+</script>
+</body>
 </html>
