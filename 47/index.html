@@ -180,5 +180,15 @@ const PRIMEIRO_LOTE_ATIVO = false;
  });
 })();
 </script>
+<script id="rastreio-origem">
+(function(){
+ var q=new URLSearchParams(location.search);
+ var origem=q.get('utm_source')||(q.has('fbclid')?'meta_ads':'direto');
+ var meio=q.get('utm_medium')||(origem==='meta_ads'?'cpc':'organico');
+ document.querySelectorAll('a[href*="pay.kiwify.com.br"]').forEach(function(a){
+  try{var u=new URL(a.href);u.searchParams.set('utm_source',origem);u.searchParams.set('utm_medium',meio);u.searchParams.set('utm_campaign',q.get('utm_campaign')||'desafio47');a.href=u.toString();}catch(e){}
+ });
+})();
+</script>
 </body>
 </html>
