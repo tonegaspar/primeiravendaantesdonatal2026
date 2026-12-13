@@ -62,7 +62,37 @@ footer{padding:26px 20px 90px;text-align:center;color:#8f887a;font-size:.85rem}
 .fixado{position:fixed;left:0;right:0;bottom:0;background:rgba(10,10,10,.94);padding:10px 16px;border-top:1px solid #2c2c2c}
 .fixado .btn{margin:0 auto;max-width:640px}
 </style>
-</head>
+<style id="premium">
+.proof-static{max-width:550px;margin:24px auto;text-align:center}
+.proof-static h2{font-size:23px;line-height:1.2;margin:12px 0}
+.proof-static article strong{color:#f4ce85}
+.proof-static article{display:flex;align-items:center;gap:14px;text-align:left;padding:12px 0;border-bottom:1px solid #d4ad6633}
+.proof-static article:nth-of-type(2){flex-direction:row-reverse}
+.proof-static article>a{width:44%;flex:none}
+.proof-static article img{display:block;width:100%;max-height:240px;object-fit:contain;border-radius:8px}
+.proof-static article>div{flex:1}
+.proof-static article strong{font-size:19px;line-height:1.15}
+.proof-static article p{font-size:14px;line-height:1.35;margin:6px 0}
+.whats-backup{display:block;text-align:center;margin:14px auto 0;color:#9db8a4;font-size:.92rem;text-decoration:underline;text-underline-offset:3px;opacity:.85}
+.fixado-whats{opacity:.8;font-size:.92rem;padding:10px 16px}
+@keyframes subir{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+@keyframes brilho{0%{background-position:-200% center}100%{background-position:200% center}}
+@keyframes pulso-ouro{0%,100%{box-shadow:0 0 0 0 #e9bd7255}50%{box-shadow:0 0 26px 4px #e9bd7244}}
+.hero>*{animation:subir .8s cubic-bezier(.22,1,.36,1) both}
+.hero>*:nth-child(2){animation-delay:.08s}.hero>*:nth-child(3){animation-delay:.16s}.hero>*:nth-child(4){animation-delay:.24s}.hero>*:nth-child(5){animation-delay:.32s}.hero>*:nth-child(6){animation-delay:.4s}.hero>*:nth-child(7){animation-delay:.48s}
+.hero .ouro{background:linear-gradient(100deg,#e9bd72 20%,#fff3d6 50%,#e9bd72 80%);background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:brilho 3.5s linear infinite}
+.btn-ouro{animation:pulso-ouro 2.6s ease-in-out infinite;transition:transform .25s ease}
+.btn-ouro:active{transform:scale(.98)}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s cubic-bezier(.22,1,.36,1)}
+.reveal.visivel{opacity:1;transform:none}
+.proof-static article img{transition:transform .4s ease}
+.proof-static article:active img{transform:scale(1.03)}
+.lightbox{position:fixed;inset:0;background:rgba(0,0,0,.92);display:none;align-items:center;justify-content:center;z-index:999;cursor:zoom-out;padding:16px}
+.lightbox.aberto{display:flex}
+.lightbox img{max-width:100%;max-height:92vh;border-radius:8px;object-fit:contain;animation:subir .35s ease both}
+.lightbox .fechar{position:absolute;top:12px;right:20px;font-size:38px;color:#fff;line-height:1}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style></head>
 <body>
 <div class="topo">DESTRAVE E VENDA</div>
 <div class="wrap">
@@ -72,9 +102,11 @@ footer{padding:26px 20px 90px;text-align:center;color:#8f887a;font-size:.85rem}
     <h1>Você não precisa de mais um curso abandonado. <span class="ouro">Precisa de acompanhamento pra fazer a primeira venda.</span></h1>
     <p>Eu sou o Tone Gaspar, faço parte do time de mentores do treinamento mais completo do Brasil — mais de 600 mil alunos aprendendo a vender online. Quem entra comigo tem o meu suporte direto, não fica sozinho depois de pagar.</p>
     <div class="preco-hero">MSA Turbo a partir de <span class="valor">R$ 497</span> no cartão</div>
-    <a class="btn btn-whats" data-event="Lead" data-origem="hero-whatsapp"
-       href="https://wa.me/5547989193975?text=Oi%2C%20Tone!%20Vi%20a%20p%C3%A1gina%20do%20treinamento%20e%20quero%20entender%20como%20funciona.">Falar com o Tone no WhatsApp</a>
+    <a class="btn btn-ouro" data-event="InitiateCheckout" data-valor="497" data-origem="hero-checkout"
+       href="https://pay.kiwify.com.br/Zq9zquU?afid=nkie53VF">Quero começar agora</a>
     <a class="btn btn-ghost" href="quiz.html">Responder o quiz rápido (1 minuto)</a>
+    <a class="whats-backup" data-event="Lead" data-origem="hero-whatsapp"
+       href="https://wa.me/5547989193975?text=Oi%2C%20Tone!%20Vi%20a%20p%C3%A1gina%20do%20treinamento%20e%20quero%20entender%20como%20funciona.">Prefere conversar antes? Falar com o Tone no WhatsApp</a>
   </header>
 
   <section>
@@ -85,24 +117,8 @@ footer{padding:26px 20px 90px;text-align:center;color:#8f887a;font-size:.85rem}
     <p>Presta atenção: o que destrava não é mais informação solta. É método, na ordem certa, com alguém do seu lado quando você trava.</p>
   </section>
 
-  <section>
-    <h2>Pessoas comuns. Resultados reais.</h2>
-    <div class="depo">
-      <figure>
-        <img src="https://tonegaspar.github.io/primeiravendaantesdonatal2026/depoimento-mae-10mil-mini.webp" alt="Depoimento de aluna" loading="lazy">
-        <figcaption><strong>Mais de R$ 10 mil</strong><p>Uma mãe no resguardo conseguiu resultados vendendo pela internet.</p></figcaption>
-      </figure>
-      <figure>
-        <img src="https://tonegaspar.github.io/primeiravendaantesdonatal2026/depoimento-shopee-mini.webp" alt="Depoimento de pedidos na Shopee" loading="lazy">
-        <figcaption><strong>104 pedidos na Shopee</strong><p>Indicando produtos que as pessoas já compram.</p></figcaption>
-      </figure>
-      <figure>
-        <img src="https://tonegaspar.github.io/primeiravendaantesdonatal2026/depoimento-maquininha-mini.webp" alt="Depoimento de vendas no orgânico" loading="lazy">
-        <figcaption><strong>42 vendas no orgânico</strong><p>Anúncios pagos não são o único caminho para vender.</p></figcaption>
-      </figure>
-    </div>
+  <section class="proof-static"><h2>Pessoas comuns. Resultados reais.</h2><article><a href="../depoimento-mae-10mil-mini.webp"><img src="../depoimento-mae-10mil-mini.webp" alt="Mais de R$ 10 mil" loading="lazy"></a><div><strong>Mais de R$ 10 mil</strong><p>Em 27 dias, uma mãe no resguardo conseguiu resultados vendendo pela internet.</p></div></article><article><a href="../depoimento-shopee-mini.webp"><img src="../depoimento-shopee-mini.webp" alt="104 pedidos na Shopee" loading="lazy"></a><div><strong>104 pedidos na Shopee</strong><p>Indicando produtos que as pessoas já compram.</p></div></article><article><a href="../depoimento-maquininha-mini.webp"><img src="../depoimento-maquininha-mini.webp" alt="42 vendas no orgânico" loading="lazy"></a><div><strong>42 vendas no orgânico</strong><p>Anúncios pagos não são o único caminho para vender.</p></div></section>
     <p class="aviso">Resultados individuais de alunos. Não são promessa nem garantia de resultado — o seu depende da sua aplicação.</p>
-  </section>
 
   <section>
     <h2>O que você vai aprender</h2>
@@ -155,7 +171,7 @@ footer{padding:26px 20px 90px;text-align:center;color:#8f887a;font-size:.85rem}
   Este treinamento ensina você a vender online. Resultados variam de pessoa pra pessoa e dependem da sua dedicação.
 </footer>
 <div class="fixado">
-  <a class="btn btn-whats" data-event="Lead" data-origem="fixado-whatsapp"
+  <a class="btn btn-ghost fixado-whats" data-event="Lead" data-origem="fixado-whatsapp"
      href="https://wa.me/5547989193975?text=Oi%2C%20Tone!%20Vi%20a%20p%C3%A1gina%20do%20treinamento%20e%20quero%20entender%20como%20funciona.">Falar com o Tone no WhatsApp</a>
 </div>
 <script>
@@ -168,6 +184,18 @@ document.querySelectorAll('[data-event]').forEach(function(el){
     if(window.fbq){fbq('track',ev,params);}
   });
 });
+</script>
+<div class="lightbox" id="lightbox"><span class="fechar">×</span><img id="lightbox-img" alt="Depoimento ampliado"></div>
+<script>
+(function(){
+ var box=document.getElementById('lightbox'),big=document.getElementById('lightbox-img');
+ document.querySelectorAll('.proof-static a').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();var img=a.querySelector('img');big.src=img?img.src:a.href;box.classList.add('aberto');});});
+ box.addEventListener('click',function(){box.classList.remove('aberto');});
+ var els=document.querySelectorAll('section,.card,.proof-static article');
+ els.forEach(function(el){el.classList.add('reveal');});
+ if('IntersectionObserver' in window){var obs=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add('visivel');obs.unobserve(en.target);}});},{threshold:.12});els.forEach(function(el){obs.observe(el);});}
+ else{els.forEach(function(el){el.classList.add('visivel');});}
+})();
 </script>
 </body>
 </html>
