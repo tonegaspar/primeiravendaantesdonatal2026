@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quiz rápido | Destrave e Venda</title>
+<meta name="description" content="Responda 5 perguntas rápidas e descubra o melhor caminho pra você começar a vender online com acompanhamento.">
+<!-- Meta Pixel: Pixel Grupos Mentor -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','1623075489254434');
+fbq('track','PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none" alt=""
+src="https://www.facebook.com/tr?id=1623075489254434&ev=PageView&noscript=1"></noscript>
+<style>
+:root{--preto:#0a0a0a;--preto2:#161616;--dourado:#d4af37;--dourado2:#f2d57e;--texto:#f5f1e6;--muted:#c9c2b2;--verde:#25d366}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--preto);color:var(--texto);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.5;min-height:100vh}
+.wrap{max-width:560px;margin:0 auto;padding:22px 20px 40px}
+.topo{text-align:center;font-weight:800;letter-spacing:.18em;font-size:.8rem;color:var(--dourado);margin-bottom:18px}
+.barra{height:8px;background:#262626;border-radius:99px;overflow:hidden;margin-bottom:8px}
+.barra div{height:100%;background:linear-gradient(90deg,var(--dourado),var(--dourado2));width:0;transition:width .35s}
+.passo{color:var(--muted);font-size:.85rem;text-align:center;margin-bottom:22px}
+h1{font-size:1.55rem;font-weight:900;line-height:1.2;margin-bottom:8px;text-align:center}
+.sub{color:var(--muted);text-align:center;margin-bottom:22px}
+.opcao{display:block;width:100%;text-align:left;background:var(--preto2);color:var(--texto);
+  border:2px solid #2c2c2c;border-radius:14px;padding:17px 18px;margin:10px 0;
+  font-size:1.02rem;font-weight:700;cursor:pointer;font-family:inherit}
+.opcao:active,.opcao:hover{border-color:var(--dourado)}
+.voltar{background:none;border:none;color:var(--muted);font-size:.95rem;cursor:pointer;margin-top:14px;font-family:inherit}
+.btn{display:block;text-align:center;text-decoration:none;font-weight:800;font-size:1.05rem;padding:16px 20px;border-radius:14px;margin:10px 0}
+.btn-whats{background:var(--verde);color:#062b16}
+.btn-ouro{background:linear-gradient(180deg,var(--dourado2),var(--dourado));color:#241a00}
+.btn-ghost{background:transparent;color:var(--dourado2);border:2px solid var(--dourado)}
+.card{background:var(--preto2);border:2px solid #2c2c2c;border-radius:16px;padding:18px;margin:12px 0;text-align:center}
+.card.destaque{border-color:var(--dourado)}
+.card h3{font-size:1.15rem;font-weight:900}
+.card .valor{font-size:1.9rem;font-weight:900;color:var(--dourado2);margin:6px 0}
+.card p{color:var(--muted);font-size:.95rem;margin-bottom:12px}
+.oculto{display:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topo">DESTRAVE E VENDA</div>
+  <div class="barra"><div id="progresso"></div></div>
+  <div class="passo" id="passo"></div>
+  <div id="conteudo"></div>
+</div>
+<script>
+var WHATS = '5547989193975';
+var perguntas = [
+  {q:'Onde você tá hoje na venda online?', opcoes:[
+    'Nunca vendi nada ainda',
+    'Já tentei, mas não consegui vender',
+    'Já vendo um pouco e quero vender mais']},
+  {q:'Olha só, o que mais tá te travando?', opcoes:[
+    'Não sei o que vender',
+    'Não sei como vender (não sei por onde começar)',
+    'Não tenho audiência, ninguém vê o que eu posto',
+    'Tenho vergonha de aparecer']},
+  {q:'Quanto tempo por dia você consegue dedicar pra isso?', opcoes:[
+    'Menos de 30 minutos',
+    '1 hora por dia',
+    '2 horas ou mais']},
+  {q:'Olha só, pra aprender a vender online tem o MSA Turbo a partir de R$ 497 no cartão. E fica tranquilo: lá dentro você aprende também como atrair gente pra comprar de você. Você consegue investir a partir desse valor?', opcoes:[
+    'Sim, consigo investir a partir de R$ 497 no cartão',
+    'Consigo, mas preciso parcelar no cartão',
+    'Não consigo investir agora']},
+  {q:'Por que você quer vender online?', opcoes:[
+    'Pra ter uma renda extra',
+    'Pra sair do emprego e viver disso',
+    'Pra ter mais tempo com minha família']}
+];
+var atual = 0, respostas = [];
+var conteudo = document.getElementById('conteudo');
+var progresso = document.getElementById('progresso');
+var passo = document.getElementById('passo');
+
+function track(ev, params){ if(window.fbq){ fbq('track', ev, params||{}); } }
+function linkWhats(texto){ return 'https://wa.me/' + WHATS + '?text=' + encodeURIComponent(texto); }
+function resumo(){
+  return ' (Quiz: ' + respostas[0] + ' | trava: ' + respostas[1] +
+         ' | tempo: ' + respostas[2] + ' | objetivo: ' + respostas[4] + ')';
+}
+
+function mostrarPergunta(){
+  var p = perguntas[atual];
+  progresso.style.width = (atual / perguntas.length * 100) + '%';
+  passo.textContent = 'Pergunta ' + (atual+1) + ' de ' + perguntas.length;
+  var html = '<h1>' + p.q + '</h1>';
+  p.opcoes.forEach(function(op, i){
+    html += '<button class="opcao" data-i="' + i + '">' + op + '</button>';
+  });
+  if(atual > 0){ html += '<button class="voltar" id="voltar">← Voltar</button>'; }
+  conteudo.innerHTML = html;
+  conteudo.querySelectorAll('.opcao').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      respostas[atual] = p.opcoes[parseInt(btn.getAttribute('data-i'),10)];
+      track('ViewContent', {content_name:'quiz-pergunta-' + (atual+1)});
+      atual++;
+      if(atual < perguntas.length){ mostrarPergunta(); } else { mostrarFinal(); }
+    });
+  });
+  var voltar = document.getElementById('voltar');
+  if(voltar){ voltar.addEventListener('click', function(){ atual--; mostrarPergunta(); }); }
+  window.scrollTo(0,0);
+}
+
+function mostrarFinal(){
+  progresso.style.width = '100%';
+  passo.textContent = 'Pronto!';
+  var qualificado = respostas[3] !== 'Não consigo investir agora';
+  track('CompleteRegistration', {content_name:'quiz-mentoria', status: qualificado ? 'qualificado' : 'aula-gratuita'});
+  if(qualificado){
+    conteudo.innerHTML =
+      '<h1>Você tem perfil pra começar com acompanhamento.</h1>' +
+      '<p class="sub">Escolha por onde quer começar. Nos dois casos, quem te acompanha sou eu, o Tone — suporte no meu WhatsApp e 2 calls individuais por mês.</p>' +
+      '<div class="card destaque"><h3>Treinamento completo</h3>' +
+      '<div class="valor">R$ 497</div>' +
+      '<p>MSA Turbo · 1 ano de acesso · aulas gravadas + ao vivo de segunda a sábado com especialistas (600 mil+ alunos)</p>' +
+      '<a class="btn btn-ouro" id="btn-497" href="' +
+        'https://pay.kiwify.com.br/Zq9zquU?afid=nkie53VF' +
+      '">Quero começar — 1 ano, R$ 497</a></div>' +
+      '<div class="card"><h3>MSA Turbo — 2 anos</h3>' +
+      '<div class="valor">R$ 597</div>' +
+      '<p>2 anos de acesso pelo melhor custo por ano · mais estrutura e acompanhamento pra quem quer ir mais fundo</p>' +
+      '<a class="btn btn-ghost" id="btn-msa" href="' +
+        'https://pay.kiwify.com.br/TXFxpI3?afid=kRlFdA53' +
+      '">Quero 2 anos — R$ 597</a></div>';
+    document.getElementById('btn-497').addEventListener('click', function(){
+      track('Lead', {content_name:'quiz-msa-497', value:497, currency:'BRL'});
+      track('InitiateCheckout', {content_name:'quiz-msa-497', value:497, currency:'BRL'});
+    });
+    document.getElementById('btn-msa').addEventListener('click', function(){
+      track('Lead', {content_name:'quiz-msa-597', value:597, currency:'BRL'});
+      track('InitiateCheckout', {content_name:'quiz-msa-597', value:597, currency:'BRL'});
+    });
+  } else {
+    conteudo.innerHTML =
+      '<h1>Entendi. Agora não é o momento de investir — e tá tudo bem.</h1>' +
+      '<p class="sub">Não vou te empurrar nada. Se quiser, me chama no WhatsApp e me conta onde você tá travando hoje. Quando fizer sentido investir, a gente conversa de novo.</p>' +
+      '<a class="btn btn-whats" id="btn-aula" href="' +
+        linkWhats('Oi, Tone! Fiz o quiz e agora não consigo investir, mas quero te contar onde tô travando.' + resumo()) +
+      '">Falar com o Tone no WhatsApp</a>' +
+      '<a class="btn btn-ghost" href="index.html">Ver como funciona o treinamento</a>';
+    document.getElementById('btn-aula').addEventListener('click', function(){
+      track('Lead', {content_name:'quiz-sem-investimento'});
+    });
+  }
+  window.scrollTo(0,0);
+}
+
+mostrarPergunta();
+</script>
+</body>
+</html>
